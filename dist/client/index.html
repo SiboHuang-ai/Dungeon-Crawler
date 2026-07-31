@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#090b12" />
+    <meta name="description" content="Explore a sprawling dungeon, master new spells, and defeat the Vault Warden." />
+    <title>Spellvault — Explore. Grow. Conquer.</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Spellvault home"><span>✦</span> SPELLVAULT</a>
+        <div class="header-actions">
+          <span id="modeLabel">CHOOSE YOUR CONTROLS</span>
+          <button id="soundButton" class="icon-button" type="button" aria-label="Toggle sound">♪</button>
+        </div>
+      </header>
+
+      <section id="gameFrame" class="game-frame" aria-label="Spellvault game">
+        <canvas id="game" width="1100" height="680" aria-label="Top-down dungeon exploration game"></canvas>
+        <button id="modeSwitch" class="mode-switch hidden" type="button" aria-label="Switch control mode">⌨ COMPUTER</button>
+
+        <div id="startScreen" class="overlay start-screen">
+          <div class="eyebrow"><span></span> EXPLORATION RPG <span></span></div>
+          <h1>SPELL<em>VAULT</em></h1>
+          <p>Explore the dungeon. Grow your magic. Find the Warden.</p>
+          <div class="mode-picker">
+            <button class="mode-card" data-mode="computer" type="button">
+              <b>⌨</b><strong>COMPUTER</strong><span>Keyboard + mouse</span>
+              <small>WASD TO MOVE · CLICK TO CAST</small>
+            </button>
+            <button class="mode-card" data-mode="mobile" type="button">
+              <b>◎</b><strong>MOBILE</strong><span>Touch controls</span>
+              <small>JOYSTICK · TAP TO CAST</small>
+            </button>
+          </div>
+          <div class="microcopy">NO ACCOUNT · NO DOWNLOAD · JUMP RIGHT IN</div>
+        </div>
+
+        <div id="hud" class="hud hidden">
+          <div class="vitals">
+            <div class="hud-row"><span>HEALTH</span><strong id="healthText">100 / 100</strong></div>
+            <div class="bar health-track"><i id="healthBar"></i></div>
+            <div class="hud-row xp-label"><span id="levelText">SPELL LV. 1</span><strong id="xpText">0 / 4 ESSENCE</strong></div>
+            <div class="bar xp-track"><i id="xpBar"></i></div>
+          </div>
+          <div class="objective">
+            <small>OBJECTIVE</small>
+            <strong id="objectiveText">EXPLORE THE DUNGEON</strong>
+          </div>
+          <div class="enemy-count"><strong id="enemyText">0</strong><span>FOES<br />REMAIN</span></div>
+        </div>
+
+        <div id="bossHud" class="boss-hud hidden">
+          <span>THE VAULT WARDEN</span><div><i id="bossBar"></i></div>
+        </div>
+
+        <div id="spellBar" class="spell-bar hidden" aria-label="Spell selection">
+          <button class="spell active" data-spell="bolt" type="button"><kbd>1</kbd><b>✦</b><span>ARC BOLT</span><small id="boltLevel">LV.1</small></button>
+          <button class="spell locked" data-spell="frost" type="button"><kbd>2</kbd><b>❄</b><span>FROST RUNE</span><small id="frostLevel">LEARN AT CAMP</small></button>
+          <button class="spell locked" data-spell="nova" type="button"><kbd>3</kbd><b>◉</b><span>VOID NOVA</span><small id="novaLevel">LEARN AT CAMP</small></button>
+        </div>
+
+        <div id="mobileControls" class="mobile-controls hidden" aria-label="Mobile game controls">
+          <div id="joystick" class="joystick"><i></i><span>MOVE</span></div>
+          <button id="fireButton" class="fire-button" type="button" aria-label="Cast selected spell"><b>✦</b><span>CAST</span></button>
+        </div>
+
+        <div id="message" class="game-message hidden"></div>
+        <div id="upgradeScreen" class="upgrade-screen hidden">
+          <div class="camp-kicker">ROUND <span id="clearedRound">1</span> CLEARED · THE CAMP IS SAFE</div>
+          <h2>CHOOSE YOUR MAGIC</h2>
+          <p>Time before the next dungeon wing opens: <strong id="campTimer">12</strong>s</p>
+          <div class="upgrade-grid">
+            <button class="upgrade-card" data-upgrade="arc" type="button"><b>✦</b><strong>ARC MASTERY</strong><span>Arc Bolt deals 25% more damage</span><small>FREE ROUND UPGRADE</small></button>
+            <button class="upgrade-card" data-upgrade="frost" type="button"><b>❄</b><strong id="frostOffer">LEARN FROST RUNE</strong><span>Slow enemies with piercing ice</span><small>FREE ROUND UPGRADE</small></button>
+            <button class="upgrade-card" data-upgrade="nova" type="button"><b>◉</b><strong id="novaOffer">LEARN VOID NOVA</strong><span>Blast every nearby visible foe</span><small>FREE ROUND UPGRADE</small></button>
+          </div>
+        </div>
+        <div id="endScreen" class="overlay end-screen hidden">
+          <div class="eyebrow"><span></span> VAULT CONQUERED <span></span></div>
+          <h2 id="endTitle">THE WARDEN FALLS</h2>
+          <p id="endStats"></p>
+          <button id="retryButton" class="play-button" type="button">↻ DESCEND AGAIN</button>
+        </div>
+      </section>
+
+      <footer id="desktopHelp" class="controls">
+        <div><kbd>WASD</kbd><span>MOVE</span></div><div><kbd>MOUSE</kbd><span>AIM</span></div>
+        <div><kbd>CLICK</kbd><span>CAST</span></div><div><kbd>1—3</kbd><span>SWITCH SPELL</span></div>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
